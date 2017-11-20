@@ -42,25 +42,24 @@ Things discussed so far (also trying out this wiki for collaboration)
 # Power consumption rough calculation
 
 ## Power consumption:
-A common Linux SoC, say Raspi Zero W, consumes about 120mA @ 5V = 0.6 W
-Satellite modem long term consumes about 150mA @ 5V = 0.75 W
-GPS Module consumes about 20mA @ 3V = 0.06W
-Exclude the cellular module for now.
-0.75 + 0.6 + 0.06 = 1.41 W
+- A common Linux SoC, say Raspi Zero W, consumes about 120mA @ 5V = 0.6 W
+- Satellite modem long term consumes about 150mA @ 5V = 0.75 W
+- GPS Module consumes about 20mA @ 3V = 0.06W
+Exclude the cellular module for now. 0.75 + 0.6 + 0.06 = 1.41 W
 
 ## Runtime:
-14 days * 24 hr/day = 336 hours
-May be reduced if we go to sleep mode during the night
+- 14 days * 24 hr/day = 336 hours
+- May be reduced if we go to sleep mode during the night
 
 ## Weight:
-Panasonic NCR18650B is about 243Wh/kg if new, but for longevity lets design with 80% of full capacity: 0.8 * 243 = 194 Wh/kg
-Assuming 100% power conversion efficiency, to supply 1.41W for 336 hours we need 1.41 * 336 = 473.76 Wh
+- Panasonic NCR18650B is about 243Wh/kg if new, but for longevity lets design with 80% of full capacity: 0.8 * 243 = 194 Wh/kg
+- Assuming 100% power conversion efficiency, to supply 1.41W for 336 hours we need 1.41 * 336 = 473.76 Wh
 So we need 473.76 / 194 = 2.44kg of batteries. Still comfortably far under the 5kg weight limit.
 
 ## Volume:
-2.44 kg / 48.5 gr = 50.3 = 51 cells
-Total cell volume is pi*((18.5/2)^2) * 65.3 * 51 = 895193 mm3
-Box volume is 200 * 150 * 100 = 3000000 mm3
+- 2.44 kg / 48.5 gr = 50.3 = 51 cells
+- Total cell volume is pi*((18.5/2)^2) * 65.3 * 51 = 895193 mm3
+- Box volume is 200 * 150 * 100 = 3000000 mm3
 So the cells took about 30% of the volume of the box (assuming the cells are not solid...)
 
 ## Extra complications:
@@ -70,14 +69,14 @@ So the cells took about 30% of the volume of the box (assuming the cells are not
 - Note these are long term figures, peak currents can be much highers so do not use these figures for designing power supply circuit.
 
 ## Sources:
-https://www.jeffgeerling.com/blogs/jeff-geerling/raspberry-pi-zero-power
-http://raspi.tv/2017/how-much-power-does-pi-zero-w-use
-https://www.iridium.com/products/details/iridium-9603
-https://www.iridium.com/products/details/iridium-9602
-https://www.u-blox.com/sites/default/files/MAX-8_DataSheet_%28UBX-16000093%29.pdf
-http://www.batteryspace.com/prod-specs/NCR18650B.pdf
-and the WSC bulletin from 2015 saying a single panasonic NCR18650B cell is 48.5 gr
-https://electronics.stackexchange.com/questions/321616/lte-vs-3g-power-cost-at-low-speed may also be useful
+- https://www.jeffgeerling.com/blogs/jeff-geerling/raspberry-pi-zero-power
+- http://raspi.tv/2017/how-much-power-does-pi-zero-w-use
+- https://www.iridium.com/products/details/iridium-9603
+- https://www.iridium.com/products/details/iridium-9602
+- https://www.u-blox.com/sites/default/files/MAX-8_DataSheet_%28UBX-16000093%29.pdf
+- http://www.batteryspace.com/prod-specs/NCR18650B.pdf
+- and the bulletin from 2015 saying a single panasonic NCR18650B cell is 48.5 gr
+- https://electronics.stackexchange.com/questions/321616/lte-vs-3g-power-cost-at-low-speed may also be useful
 
 # Development tools
 - PCB: Altium / Circuitmaker
