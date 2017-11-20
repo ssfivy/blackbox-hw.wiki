@@ -5,6 +5,7 @@ Things discussed so far (also trying out this wiki for collaboration)
 - Limit scope to creating satellite trackers + backend systems + frontend web interface. Everything else is stretch goal.
 - Does not cover timing hardware / anything affecting official result.
 - Possibly used in other events e.g. american, japan, european, boats etc
+- Treat as commerical product development: use contract manufacturer for mass production, proper factory test jigs etc.
 - Collaboration method TBD; This document is basically trying github wiki for collaboration (and seeing how well it worked against Confluence). Would be nice to keep everything in one place here.
 - Location of physical automation tests etc TBD later on.
 
