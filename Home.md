@@ -20,6 +20,7 @@ Things discussed so far (also trying out this wiki for collaboration)
 - GPS Speed, Accelerometer, Temperature measurements
 - Configuration / firmware update over wireless link (wifi, cellular?, NOT satellite)
 - Open source design
+- Wide temperature range
 - OPTIONAL: Dual satellite / cellular uplink
 - OPTIONAL: Wireless sensor connectivity for measuring fun stuff
 
@@ -80,12 +81,51 @@ So the cells took about 30% of the volume of the box (assuming the cells are not
 - https://electronics.stackexchange.com/questions/321616/lte-vs-3g-power-cost-at-low-speed may also be useful
 
 # Development tools
-- PCB: Altium / Circuitmaker
+## PCB CAD tools
+Short list of free PCB CAD tools I surveyed
+
+- kicad: Allegedly not as bad as before. Some BGA, RF projects made with it.
+- altium circuitmaker: Desktop software but seems to operate like SAAS; files stored all online, same with parts (except maybe export to full AD). Warning of performance degradation for 5000+via designs, no hard limits otherwise.
+- mouser/NI multisim blue: 50 component design limit. Other restrictions notwithstanding, this
+rules out multisim.
+- digikey/mentor PADS maker edition: Limits: 1500 connections, 25inch2 pcb size, 6 layer/4signal.
+- autodesk eagle 2 schematic sheet, 2 layer PCB, 80cm2 board size.
+
+Some others I have heard about but not checked out:
+- https://circuits.io/pcb
+- https://upverter.com/
+- RS designspark
+
+I'm a bit worried regarding lock-in on all these offerings other than
+kicad (100% free) and circuitmaker (upgrade to circuitstudio / AD isn't
+as horrible as the others). We do have time until we have to pull the
+trigger on these tools though. Probably pick circuitmaker tentatively since we're familiar with Altium. Also try to avoid Altium license from work so IP ownership is clear.
 
 # Potential components
-## Sattelite Comms
+## Satellite Comms
 - https://www.orbcomm.com/en/hardware/devices/modems
 - http://www.pivotel.com.au/globalstar_stx3.php -- This claims to have been used in SPOT Trace. Simplex (one way), but reasonably low power. Looks like Globalstar build the SPOT trackers. Looks like this costs $120 for the unit and $37 for the one month we'd require it to be activated (https://www.orbitalsatcom.com/globalstar-stx3-simplex-modem)
+    - SPOT is owned by Globalstar.
 - https://www.globalstar.com/en/index.php?cid=106&sidenav=25 -- Integrated GPS and Simplex transmission via Globalstar.
 - Full Iridium module from SparkFun (two-way, based on 9602 module from Iridium): https://www.sparkfun.com/products/13745
 - Iridium module used on the sparkfun board: http://www.rock7mobile.com/products-rockblock
+
+## Cellular module
+Selection criteria:
+- Coverage in the Australian Outback: Need Telstra 3G compatibility (4G would beneficial for longetivity, see [this newer pdf](https://www.telstra.com.au/content/dam/tcom/business-enterprise/machine-to-machine/pdf/telstra-m2m-certified-devices-modules.pdf) and [this older pdf](https://www.cooking-hacks.com/media/cooking/images/documentation/tutorial_kit_4g/telstra-m2m-certified-devices-modules.pdf))
+- Frequency compatible with other events: USA, Europe, Japan, Middle east?
+- Temperature range
+- Power consumption
+- EMI certification?
+
+They're tricky to solder though (back in the day our HW guy spent a while trying to come up with how to make our PCB which has a few different stuff with different recommended temperature profiles), and need some RF tracks, unless someone made plug in modules for them. Note once you solder these kind of modules it is impossible to desolder ever.
+
+### Sierra wireless
+### Telit
+### uBlox
+- SARA-U201 (Global?) ?
+### Gemalto
+### SIMCom
+
+## GPS receiver
+There's plenty of these around and they all talk NMEA; selection probably more on supply chain, power consumption and form factor. If Linux they'll all go to gpsd anyway.
