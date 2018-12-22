@@ -103,12 +103,7 @@ trigger on these tools though. Probably pick circuitmaker tentatively since we'r
 
 # Potential components
 ## Satellite Comms
-- https://www.orbcomm.com/en/hardware/devices/modems
-- http://www.pivotel.com.au/globalstar_stx3.php -- This claims to have been used in SPOT Trace. Simplex (one way), but reasonably low power. Looks like Globalstar build the SPOT trackers. Looks like this costs $120 for the unit and $37 for the one month we'd require it to be activated (https://www.orbitalsatcom.com/globalstar-stx3-simplex-modem)
-    - SPOT is owned by Globalstar.
-- https://www.globalstar.com/en/index.php?cid=106&sidenav=25 -- Integrated GPS and Simplex transmission via Globalstar.
-- Full Iridium module from SparkFun (two-way, based on 9602 module from Iridium): https://www.sparkfun.com/products/13745
-- Iridium module used on the sparkfun board: http://www.rock7mobile.com/products-rockblock
+See [[Satellite provider survey]]
 
 ## Cellular module
 Selection criteria:
