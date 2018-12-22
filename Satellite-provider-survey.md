@@ -1,6 +1,8 @@
 # Satellite owners
 These guys own infrastructure, usually also makes their own modem, and don't offer IoT pricing information via website. Some of their modems have automatic switchover to GSM network; maybe worth considering? They tend to be mostly big standalone units.
 
+Also, see [this link](https://www.unidata.com.au/support/technical-white-papers/satellite-airtime-pricing-models/) for someone's comparison between different pricing models (unsure on how up to date this is)
+
 ## [Iridium](https://www.iridium.com/iot-products/)
 - [Iridium SMS](https://www.iridium.com/services/iridium-sms/)
 - [Iridium SBD](https://www.iridium.com/services/iridium-sbd/)
@@ -51,11 +53,18 @@ These guys own infrastructure, usually also makes their own modem, and don't off
 - Pretty sure they're related to [m2mone](https://www.m2mone.com.au/) which resells telstra.
 - [Satellite modem offering](https://m2mconnectivity.com.au/products/4g-3g-m2m-iot-modems/satellite-modems/)
 
+## [Fastwave](http://systems.fastwave.com.au/telemetry/iridium-short-burst-data/)
+- No modem hardware or data pricing information
+
 ## Orbital Satcom
 - Florida, US based (=harder to get support due to timezone).  Resells half of the list above.
 - iridium inmarsat thuraya globalstar plans
 - Sells globalstar_stx3. Looks like this costs $120 for the unit and $37 for the one month we'd require it to be activated (https://www.orbitalsatcom.com/globalstar-stx3-simplex-modem)
     - *Subject to fair usage policy (minimum message transmission frequency every 30 mins)
+
+## [Satellite Phone Store](https://satellitephonestore.com/iridium-sdb)
+- The only Iridium SBD pricing I can found
+- Seems too expensive for our data requirement? Maybe Iridium SBD isn't what we want?
 
 ## [SPOT](https://au.findmespot.com/en/index.php?cid=131)
 - Existing standard to compare against.
